@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from 'next/navigation'
 import { useContext, useEffect, useState } from "react";
-import { Bell, Check, ChevronDown, LoaderCircle, Music2 } from "lucide-react";
+import { Bell, Check, ChevronDown, LoaderCircle, Music2, Shield } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { api } from "@/services/api";
 
@@ -118,6 +118,45 @@ export function Header(){
                 <Music2 className="h-[18px] w-[18px] text-amber-300" aria-hidden="true" />
                 <span className="hidden sm:inline">Advinhe o Breque</span>
               </button>
+
+              {user.role === "ADMIN" && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      type="button"
+                      aria-label="Menu de administração"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-blue-50 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                    >
+                      <Shield className="h-5 w-5" aria-hidden="true" />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent
+                    className="w-56 rounded-xl border-slate-200 shadow-xl"
+                    align="end"
+                    side="bottom"
+                    sideOffset={10}
+                  >
+                    <DropdownMenuLabel className="px-3 py-2 text-slate-900">
+                      Administração
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem onSelect={() => router.push("/admin/event")}>
+                        Eventos
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onSelect={() => router.push("/admin/notificacoes")}>
+                        Notificações
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onSelect={() => router.push("/admin/compras")}>
+                        Compras
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onSelect={() => router.push("/admin/codigos")}>
+                        Códigos
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>

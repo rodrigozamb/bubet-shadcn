@@ -17,6 +17,7 @@ type User = {
   email: string
   profile_url: string
   id: string
+  role?: string
   notifications:{
       id: string,
       title: string,
@@ -75,7 +76,10 @@ export function AuthContextProvider({ children }: AuthProviderProps) {
       res.data.user.notifications = res.data.user.notifications.map((not:any) => { return {...not.notification, user_notification_id: not.id}  })
     }
 
-    setUser(res.data.user)
+    setUser({
+      ...res.data.user,
+      role: res.data.user.role ?? parseJwt(buBetToken)?.role,
+    })
 
     router.push('/dashboard')
   }
