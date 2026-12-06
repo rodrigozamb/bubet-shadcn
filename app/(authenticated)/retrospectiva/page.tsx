@@ -61,6 +61,52 @@ type RetrospectiveData = {
   } | null;
 };
 
+type RetrospectiveApiResponse = {
+  retro: {
+    card1: {
+      total_apostas: number;
+      total_pontos: number;
+      torneio_com_mais_pontos: string;
+    };
+    card2: {
+      bateria: string;
+      vezes_prevista_no_podio: number;
+    }[];
+    card3: {
+      posicao: number;
+      total_usuarios: number;
+      percentual_superior: number;
+    };
+    card4: {
+      valor_cupom: number;
+      quantidade: number;
+    }[];
+    card5: {
+      total_codigos_resgatados: number;
+    };
+    card6: {
+      total_breques_tentados: number;
+      total_breques_acertados: number;
+      media_tentativas_para_acertar: number;
+    };
+    card7: {
+      total_figurinhas_coletadas: number;
+      figurinhas_diferentes_coletadas: number;
+      figurinha_favorita: {
+        nome: string;
+        imagem: string;
+        bateria: string;
+        quantidade: number;
+      };
+      total_trocas: number;
+      top_parceiros_trocas: {
+        nome: string;
+        total_trocas: number;
+      }[];
+    };
+  };
+};
+
 type StoryCardData =
   | { type: "intro"; id: string }
   | { type: "bets"; id: string }
@@ -517,9 +563,57 @@ export default function RetrospectivaPage() {
     setLoading(true);
     setError(false);
 
-    api.get<RetrospectiveData>("/retrospectiva", { withCredentials: true })
+    api.get<RetrospectiveApiResponse>("/retrospectiva", { withCredentials: true })
       .then(({ data }) => {
-        if (isActive) setRecap(data);
+        if (!isActive) return;
+
+        const { retro } = data;
+        setRecap({
+          year: new Date().getFullYear(),
+          card1: {
+            totalBets: retro.card1.total_apostas,
+            totalPoints: retro.card1.total_pontos,
+            topTournament: retro.card1.torneio_com_mais_pontos,
+          },
+          card2: retro.card2.map(({ bateria, vezes_prevista_no_podio }) => ({
+            battery: bateria,
+            podiumPredictions: vezes_prevista_no_podio,
+          })),
+          card3: {
+            position: retro.card3.posicao,
+            totalUsers: retro.card3.total_usuarios,
+            percentUsersBehind: retro.card3.percentual_superior,
+          },
+          card4: retro.card4.map(({ valor_cupom, quantidade }) => ({
+            couponValue: valor_cupom,
+            quantity: quantidade,
+          })),
+          card5: {
+            redeemedCodes: retro.card5.total_codigos_resgatados,
+          },
+          card6: {
+            attemptedBreques: retro.card6.total_breques_tentados,
+            correctBreques: retro.card6.total_breques_acertados,
+            averageAttempts: retro.card6.media_tentativas_para_acertar,
+          },
+          card7: {
+            totalStickers: retro.card7.total_figurinhas_coletadas,
+            differentStickers: retro.card7.figurinhas_diferentes_coletadas,
+            favoriteSticker: {
+              name: retro.card7.figurinha_favorita.nome,
+              image: retro.card7.figurinha_favorita.imagem,
+              battery: retro.card7.figurinha_favorita.bateria,
+              quantity: retro.card7.figurinha_favorita.quantidade,
+            },
+            totalTrades: retro.card7.total_trocas,
+            topTradePartners: retro.card7.top_parceiros_trocas.map(
+              ({ nome, total_trocas }) => ({
+                name: nome.trim(),
+                totalTrades: total_trocas,
+              }),
+            ),
+          },
+        });
       })
       .catch((requestError) => {
         console.error("Não foi possível carregar a retrospectiva.", requestError);
