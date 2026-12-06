@@ -214,7 +214,7 @@ function StoryCard({
       <header className="relative flex items-center justify-between gap-3">
         <BrandMark />
         <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/80">
-          {isShareCard ? "Minha temporada" : `${recap.year} • retrospectiva`}
+          {isShareCard ? `Meu Wrapped ${recap.year}` : `${recap.year} • retrospectiva`}
         </span>
       </header>
 
@@ -534,7 +534,7 @@ function StoryCard({
       )}
 
       <footer className="relative mt-3 flex items-center justify-between border-t border-white/15 pt-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">
-        <span>Sua história, suas disputas</span>
+        <span>Sua retrospectiva na BUBet</span>
         <span>{recap.year}</span>
       </footer>
     </article>
@@ -749,19 +749,16 @@ export default function RetrospectivaPage() {
             <div>
               <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-amber-900">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                Sua temporada em jogo
+                Novidade
               </div>
               <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-                A sua retrospectiva
+                Seu BUBet Wrapped {recap.year}
               </h1>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
                 Uma viagem pelos seus melhores momentos de {recap.year}.
               </p>
             </div>
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-amber-200 bg-white px-3 py-1.5 text-xs font-semibold text-amber-900">
-              <span className="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true" />
-              Temporada {recap.year}
-            </span>
+            
           </section>
 
           <section className="flex flex-1 flex-col items-center rounded-3xl border border-slate-200 bg-white px-3 py-5 shadow-sm sm:px-8 sm:py-7">
