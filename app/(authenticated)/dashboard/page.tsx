@@ -4,8 +4,9 @@ import { BetsList } from "@/components/BetsList";
 import { Header } from "@/components/Header";
 import { PageCarroussel } from "@/components/PageCarroussel";
 import { api } from "@/services/api";
-import { LoaderCircle, RefreshCw, Trophy } from "lucide-react";
+import { LoaderCircle, RefreshCw, Sparkles, Trophy } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 
 interface EventProps {
   id: string;
@@ -97,6 +98,13 @@ export default function Dashboard() {
                 Explore os torneios, acompanhe as baterias e confira seus palpites em um só lugar.
               </p>
             </div>
+            <Link
+              href="/retrospectiva"
+              className="inline-flex min-h-11 w-fit shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-300 px-4 py-2 text-sm font-bold text-blue-950 shadow-sm transition-colors hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+            >
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              Ver Wrapped 2026
+            </Link>
           </section>
 
           {loadError ? (
