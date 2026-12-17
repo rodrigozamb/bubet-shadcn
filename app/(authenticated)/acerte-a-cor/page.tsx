@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent, PointerEvent } from "react";
 import { api } from "@/services/api";
@@ -327,6 +328,14 @@ export default function AcerteACorPage() {
   const renderImageRef = useRef<ImageData | null>(null);
   const recolorablePixelsRef = useRef<RecolorablePixels | null>(null);
   const selectedChallengeRef = useRef<AcerteACor | null>(null);
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = "Acerte a Cor | BUBet";
+
+    return () => {
+      document.title = previousTitle;
+    };
+  }, []);
   const [mode, setMode] = useState<"choice" | "multiplayer" | "train">(
     "choice",
   );
@@ -677,8 +686,14 @@ export default function AcerteACorPage() {
           {mode === "choice" ? (
             <>
               <DialogHeader>
-                <DialogTitle className="text-center text-2xl text-white">
-                  Acerte a cor
+                <DialogTitle className="flex justify-center">
+                  <Image
+                    src="/logos/acerte-cor-logo.png"
+                    alt="Acerte a Cor"
+                    width={240}
+                    height={160}
+                    className="h-auto w-48"
+                  />
                 </DialogTitle>
                 <DialogDescription className="text-center text-slate-400">
                   Escolha como deseja jogar.
@@ -901,8 +916,15 @@ export default function AcerteACorPage() {
           <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-sky-300">
             Personalize a imagem
           </p>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Acerte a cor
+          <h1>
+            <Image
+              src="/logos/acerte-cor-logo.png"
+              alt="Acerte a Cor"
+              width={240}
+              height={160}
+              className="h-auto w-48 sm:w-56"
+              priority
+            />
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">
             Escolha uma cor para substituir a cor original do logo. Os demais
