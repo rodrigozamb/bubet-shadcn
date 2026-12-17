@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from 'next/navigation'
 import { useContext, useEffect, useState } from "react";
-import { Bell, Check, ChevronDown, LoaderCircle, Music2, Shield } from "lucide-react";
+import { Bell, Check, ChevronDown, LoaderCircle, Music2, Paintbrush, Shield } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { api } from "@/services/api";
 
@@ -109,6 +109,17 @@ export function Header(){
             </Link>
 
             <nav aria-label="Ações da conta" className="flex min-w-0 items-center gap-1 sm:gap-2">
+              
+              <button
+                type="button"
+                onClick={() => router.push("/acerte-a-cor")}
+                aria-label="Jogar Acerte a Cor"
+                className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold text-blue-50 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:px-4"
+              >
+                <Paintbrush className="h-[18px] w-[18px] text-amber-300" aria-hidden="true" />
+                <span className="hidden sm:inline">Acerte a Cor</span>
+              </button>
+              
               <button
                 type="button"
                 onClick={() => router.push("/advinhe-o-breque")}
